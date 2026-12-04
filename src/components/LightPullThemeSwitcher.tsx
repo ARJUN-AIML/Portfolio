@@ -21,7 +21,10 @@ export function LightPullThemeSwitcher({
   onToggle: () => void;
 }) {
   const draggedRef = useRef(false);
+  const isDraggingRef = useRef(false);
   const swingDirRef = useRef(1);
+  const swingAnimRef = useRef<ReturnType<typeof animate> | null>(null);
+  const recoilAnimRef = useRef<ReturnType<typeof animate> | null>(null);
 
   // MotionValues run on Motion's native rAF loop (60Hz/120Hz/144Hz+) with zero React re-renders
   const dragX = useMotionValue(0);
@@ -32,11 +35,11 @@ export function LightPullThemeSwitcher({
   const swingRotate = useMotionValue(0);
   const pullRecoilY = useMotionValue(0);
 
-  // Bulb naturally angles toward cord anchor while pulled sideways (parent layer carries swingRotate)
+  // Visual tilt/recoil live strictly on the inner non-drag wrapper so drag never collides with transforms
   const dragTilt = useTransform(dragX, [-26, 0, 26], [16, 0, -16]);
   const combinedBulbY = useTransform([dragY, pullRecoilY], ([d, r]) => Number(d) + Number(r));
 
-  // Flexible quadratic Bézier cord responds to drag offset + horizontal whip velocity
+  // Flexible quadratic Bézier cord responds 1:1 to drag + recoil + whip velocity
   const wirePath = useTransform([dragX, combinedBulbY, dragVelX], ([latestX, latestY, velX]) => {
     const x = Number(latestX) || 0;
     const y = Number(latestY) || 0;
@@ -52,7 +55,8 @@ export function LightPullThemeSwitcher({
   const cueOpacity = useTransform(dragY, [0, 10], [0.7, 0]);
 
   const kickPendulum = (velocityDegPerSec: number, bounceY = 0) => {
-    animate(swingRotate, 0, {
+    swingAnimRef.current?.stop();
+    swingAnimRef.current = animate(swingRotate, 0, {
       type: "spring",
       stiffness: 118,
       damping: 5.6,
@@ -63,7 +67,8 @@ export function LightPullThemeSwitcher({
     });
 
     if (bounceY !== 0) {
-      animate(pullRecoilY, 0, {
+      recoilAnimRef.current?.stop();
+      recoilAnimRef.current = animate(pullRecoilY, 0, {
         type: "spring",
         stiffness: 420,
         damping: 14,
@@ -75,14 +80,32 @@ export function LightPullThemeSwitcher({
   };
 
   const handleMouseEnter = (e: ReactMouseEvent<HTMLButtonElement>) => {
+    if (isDraggingRef.current) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
-    // Directional nudge: entering from left pushes pendulum right, from right pushes left
     const direction = e.clientX < centerX ? 1 : -1;
     kickPendulum(direction * 115);
   };
 
+  const handlePointerDown = () => {
+    isDraggingRef.current = true;
+    // Gently settle pendulum rotation so drag box never shifts under pointer
+    swingAnimRef.current?.stop();
+    recoilAnimRef.current?.stop();
+    swingAnimRef.current = animate(swingRotate, 0, {
+      type: "spring",
+      stiffness: 240,
+      damping: 26,
+    });
+    recoilAnimRef.current = animate(pullRecoilY, 0, {
+      type: "spring",
+      stiffness: 320,
+      damping: 28,
+    });
+  };
+
   const handleDragStart = () => {
+    isDraggingRef.current = true;
     draggedRef.current = false;
   };
 
@@ -93,6 +116,7 @@ export function LightPullThemeSwitcher({
   };
 
   const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    isDraggingRef.current = false;
     if (info.offset.y > 14) {
       onToggle();
     }
@@ -109,6 +133,7 @@ export function LightPullThemeSwitcher({
   };
 
   const handleClick = () => {
+    isDraggingRef.current = false;
     if (draggedRef.current) return;
     onToggle();
     swingDirRef.current *= -1;
@@ -174,25 +199,30 @@ export function LightPullThemeSwitcher({
           <m.button
             type="button"
             onClick={handleClick}
+            onPointerDown={handlePointerDown}
+            onPointerUp={() => {
+              isDraggingRef.current = false;
+            }}
+            onPointerCancel={() => {
+              isDraggingRef.current = false;
+            }}
             onMouseEnter={handleMouseEnter}
             style={{
               x: dragX,
-              y: combinedBulbY,
-              rotate: dragTilt,
+              y: dragY,
               marginTop: "-2px",
               touchAction: "none",
-              transformOrigin: "50% 0%",
               willChange: "transform",
             }}
             drag
+            dragMomentum={false}
             dragConstraints={{ top: -2, bottom: 30, left: -20, right: 20 }}
-            dragElastic={0.2}
+            dragElastic={0.18}
             dragSnapToOrigin
-            dragTransition={{ bounceStiffness: 460, bounceDamping: 14 }}
+            dragTransition={{ bounceStiffness: 460, bounceDamping: 16 }}
             onDragStart={handleDragStart}
             onDrag={handleDrag}
             onDragEnd={handleDragEnd}
-            whileTap={{ scale: 0.96 }}
             aria-label={
               isLightOn
                 ? "Pull bulb to turn off light (dark mode)"
@@ -206,6 +236,16 @@ export function LightPullThemeSwitcher({
             }
             className="pointer-events-auto relative w-12 sm:w-14 cursor-grab active:cursor-grabbing flex flex-col items-center bg-transparent border-0 p-0"
           >
+            {/* Inner visual assembly owns tilt & click bounce cleanly apart from drag constraints */}
+            <m.div
+              style={{
+                rotate: dragTilt,
+                y: pullRecoilY,
+                transformOrigin: "50% 0%",
+                willChange: "transform",
+              }}
+              className="relative flex flex-col items-center pointer-events-none"
+            >
             {/* Pre-softened radial ambient glow (zero runtime blur filter pass) */}
             {isLightOn ? (
               <m.div
@@ -372,6 +412,7 @@ export function LightPullThemeSwitcher({
             >
               <ChevronDown className="w-3.5 h-3.5" />
             </m.span>
+            </m.div>
           </m.button>
         </m.div>
       </m.div>
