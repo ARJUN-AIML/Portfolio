@@ -20,18 +20,9 @@ const NotFoundPage = lazy(() =>
   import("./components/NotFoundPage").then((mod) => ({ default: mod.NotFoundPage }))
 );
 
-function getInitialTheme(): "light" | "dark" {
-  try {
-    const saved = localStorage.getItem("neo-folio-theme");
-    if (saved === "dark" || saved === "light") return saved;
-    if (window.matchMedia?.("(prefers-color-scheme: dark)").matches) return "dark";
-  } catch {}
-  return "light";
-}
-
 export function App() {
   const [route, setRoute] = useState<AppRoute>(() => resolveRoute(window.location.pathname));
-  const [theme, setTheme] = useState<"light" | "dark">(getInitialTheme);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
 
   useEffect(() => {
     const root = document.documentElement;
@@ -40,9 +31,6 @@ export function App() {
     } else {
       root.classList.remove("dark");
     }
-    try {
-      localStorage.setItem("neo-folio-theme", theme);
-    } catch {}
   }, [theme]);
 
   const toggleTheme = useCallback(() => {
