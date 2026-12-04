@@ -75,6 +75,7 @@ export function CustomCursor() {
           translateY: "-50%",
           backgroundColor: "white",
           mixBlendMode: "difference",
+          willChange: "transform, opacity",
         }}
         animate={{
           width: showCircle ? `${circleSize}px` : "0px",
@@ -98,6 +99,7 @@ export function CustomCursor() {
           mixBlendMode: "difference",
           borderRadius: 0,
           opacity: showSquare ? 1 : 0,
+          willChange: "transform, opacity",
         }}
         animate={{ rotate: 360 }}
         transition={{

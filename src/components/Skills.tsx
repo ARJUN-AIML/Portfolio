@@ -69,7 +69,7 @@ function MarqueeRow({ chips, dir }: { chips: string[]; dir: "left" | "right" }) 
 
   return (
     <div className="overflow-hidden w-full">
-      <div className={`flex gap-3 ${animClass}`} style={{ width: "max-content" }}>
+      <div className={`flex gap-3 ${animClass}`} style={{ width: "max-content", willChange: "transform" }}>
         {repeated.map((chip, idx) => (
           <span
             key={idx}
@@ -99,12 +99,12 @@ export function Skills() {
     <section id="skills" className="py-16 sm:py-20 scroll-mt-20 overflow-hidden">
       <style>{`
         @keyframes marquee-left {
-          0%   { transform: translateX(0); }
-          100% { transform: translateX(-33.333%); }
+          0%   { transform: translate3d(0, 0, 0); }
+          100% { transform: translate3d(-33.333%, 0, 0); }
         }
         @keyframes marquee-right {
-          0%   { transform: translateX(-33.333%); }
-          100% { transform: translateX(0); }
+          0%   { transform: translate3d(-33.333%, 0, 0); }
+          100% { transform: translate3d(0, 0, 0); }
         }
         .marquee-left {
           animation: marquee-left 35s linear infinite;

@@ -1,12 +1,17 @@
-import { useRef } from "react";
+import { useRef, type MouseEvent as ReactMouseEvent } from "react";
 import {
+  animate,
   m,
-  useAnimationControls,
   useMotionValue,
   useTransform,
+  useVelocity,
   type PanInfo,
 } from "motion/react";
 import { ChevronDown } from "lucide-react";
+
+function clamp(val: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, val));
+}
 
 export function LightPullThemeSwitcher({
   theme,
@@ -16,31 +21,65 @@ export function LightPullThemeSwitcher({
   onToggle: () => void;
 }) {
   const draggedRef = useRef(false);
-  const swingControls = useAnimationControls();
+  const swingDirRef = useRef(1);
 
-  // Live drag coordinates for flexible Bézier wire bending (1:1 with button y)
+  // MotionValues run on Motion's native rAF loop (60Hz/120Hz/144Hz+) with zero React re-renders
   const dragX = useMotionValue(0);
   const dragY = useMotionValue(0);
+  const dragVelX = useVelocity(dragX);
 
-  // Wire anchors at ceiling (32, 0) and terminates cleanly inside socket collar at (32 + x, 22 + y)
-  const wirePath = useTransform([dragX, dragY], ([latestX, latestY]) => {
+  // Real underdamped pendulum rotation + click recoil vertical bounce
+  const swingRotate = useMotionValue(0);
+  const pullRecoilY = useMotionValue(0);
+
+  // Bulb naturally angles toward cord anchor while pulled sideways (parent layer carries swingRotate)
+  const dragTilt = useTransform(dragX, [-26, 0, 26], [16, 0, -16]);
+  const combinedBulbY = useTransform([dragY, pullRecoilY], ([d, r]) => Number(d) + Number(r));
+
+  // Flexible quadratic Bézier cord responds to drag offset + horizontal whip velocity
+  const wirePath = useTransform([dragX, combinedBulbY, dragVelX], ([latestX, latestY, velX]) => {
     const x = Number(latestX) || 0;
     const y = Number(latestY) || 0;
+    const vx = clamp((Number(velX) || 0) * 0.014, -8, 8);
     const endX = 32 + x;
-    const endY = 22 + Math.max(0, y);
-    const ctrlX = 32 + x * 0.35 + (x === 0 ? 1.5 : -x * 0.12);
-    const ctrlY = endY * 0.55;
-    return `M 32 0 Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${endX.toFixed(1)} ${endY.toFixed(1)}`;
+    const endY = 22 + Math.max(-2, y);
+    const ctrlX = 32 + x * 0.36 - vx;
+    const ctrlY = endY * 0.56;
+    return `M 32 0 Q ${ctrlX.toFixed(2)} ${ctrlY.toFixed(2)} ${endX.toFixed(2)} ${endY.toFixed(2)}`;
   });
 
-  // Hide pull cue smoothly while dragging so it never clashes with motion
+  // Pull cue stays beneath the bulb and fades cleanly while pulling
   const cueOpacity = useTransform(dragY, [0, 10], [0.7, 0]);
 
-  const triggerShake = () => {
-    void swingControls.start({
-      rotate: [0, -8.5, 7, -4.5, 2.2, -1, 0],
-      transition: { duration: 1.25, ease: "easeOut" },
+  const kickPendulum = (velocityDegPerSec: number, bounceY = 0) => {
+    animate(swingRotate, 0, {
+      type: "spring",
+      stiffness: 118,
+      damping: 5.6,
+      mass: 0.9,
+      velocity: clamp(velocityDegPerSec, -320, 320),
+      restDelta: 0.01,
+      restSpeed: 0.01,
     });
+
+    if (bounceY !== 0) {
+      animate(pullRecoilY, 0, {
+        type: "spring",
+        stiffness: 420,
+        damping: 14,
+        mass: 0.7,
+        velocity: bounceY,
+        restDelta: 0.05,
+      });
+    }
+  };
+
+  const handleMouseEnter = (e: ReactMouseEvent<HTMLButtonElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    // Directional nudge: entering from left pushes pendulum right, from right pushes left
+    const direction = e.clientX < centerX ? 1 : -1;
+    kickPendulum(direction * 115);
   };
 
   const handleDragStart = () => {
@@ -48,7 +87,7 @@ export function LightPullThemeSwitcher({
   };
 
   const handleDrag = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    if (Math.abs(info.offset.y) > 8 || Math.abs(info.offset.x) > 8) {
+    if (Math.abs(info.offset.y) > 7 || Math.abs(info.offset.x) > 7) {
       draggedRef.current = true;
     }
   };
@@ -57,7 +96,13 @@ export function LightPullThemeSwitcher({
     if (info.offset.y > 14) {
       onToggle();
     }
-    triggerShake();
+    const releaseVelocity = -info.velocity.x * 0.28 - info.offset.x * 5.2;
+    const verticalBounce = Math.max(0, info.offset.y * 4.5);
+    kickPendulum(
+      Math.abs(releaseVelocity) > 30 ? releaseVelocity : swingDirRef.current * 140,
+      verticalBounce
+    );
+    swingDirRef.current *= -1;
     setTimeout(() => {
       draggedRef.current = false;
     }, 50);
@@ -66,24 +111,28 @@ export function LightPullThemeSwitcher({
   const handleClick = () => {
     if (draggedRef.current) return;
     onToggle();
-    triggerShake();
+    swingDirRef.current *= -1;
+    kickPendulum(swingDirRef.current * 145, 95);
   };
 
   const isLightOn = theme === "light";
 
   return (
     <div className="no-print fixed top-16 right-2 sm:right-5 z-40 flex flex-col items-center select-none pointer-events-none">
-      {/* Outer natural pendulum sway anchored at navbar edge */}
+      {/* Gentle ambient GPU pendulum sway anchored at navbar edge */}
       <m.div
-        style={{ transformOrigin: "50% 0%" }}
-        animate={{ rotate: [-3.2, 3.2, -3.2] }}
-        transition={{ repeat: Infinity, duration: 3.8, ease: "easeInOut" }}
+        style={{ transformOrigin: "50% 0%", willChange: "transform" }}
+        animate={{ rotate: [-2.4, 2.4, -2.4] }}
+        transition={{ repeat: Infinity, duration: 4.2, ease: "easeInOut" }}
         className="relative flex flex-col items-center w-16"
       >
-        {/* Inner impulse-shake wrapper */}
+        {/* Dynamic underdamped spring pendulum layer (120Hz rAF driven) */}
         <m.div
-          style={{ transformOrigin: "50% 0%" }}
-          animate={swingControls}
+          style={{
+            transformOrigin: "50% 0%",
+            rotate: swingRotate,
+            willChange: "transform",
+          }}
           className="relative flex flex-col items-center w-16"
         >
           {/* Flexible Bézier wire SVG connecting navbar ceiling mount to bulb collar */}
@@ -125,25 +174,27 @@ export function LightPullThemeSwitcher({
           <m.button
             type="button"
             onClick={handleClick}
-            onMouseEnter={triggerShake}
+            onMouseEnter={handleMouseEnter}
             style={{
               x: dragX,
-              y: dragY,
+              y: combinedBulbY,
+              rotate: dragTilt,
               marginTop: "-2px",
               touchAction: "none",
               transformOrigin: "50% 0%",
+              willChange: "transform",
               filter: isLightOn
                 ? "drop-shadow(0 6px 14px rgba(255, 196, 46, 0.72))"
                 : "drop-shadow(0 8px 12px rgba(0, 0, 0, 0.65))",
             }}
             drag
-            dragConstraints={{ top: 0, bottom: 26, left: -14, right: 14 }}
-            dragElastic={0.14}
+            dragConstraints={{ top: -2, bottom: 30, left: -20, right: 20 }}
+            dragElastic={0.2}
             dragSnapToOrigin
+            dragTransition={{ bounceStiffness: 460, bounceDamping: 14 }}
             onDragStart={handleDragStart}
             onDrag={handleDrag}
             onDragEnd={handleDragEnd}
-            whileHover={{ rotate: 3 }}
             whileTap={{ scale: 0.96 }}
             aria-label={
               isLightOn
@@ -166,6 +217,7 @@ export function LightPullThemeSwitcher({
                 transition={{ repeat: Infinity, duration: 3.6, ease: "easeInOut" }}
                 className="absolute top-[22%] left-1/2 -translate-x-1/2 w-20 h-20 rounded-full pointer-events-none"
                 style={{
+                  willChange: "transform, opacity",
                   background:
                     "radial-gradient(circle, rgba(255,220,90,0.55) 0%, rgba(255,190,40,0.2) 45%, rgba(255,190,40,0) 75%)",
                   filter: "blur(6px)",
@@ -308,7 +360,7 @@ export function LightPullThemeSwitcher({
             {/* Pull cue rides cleanly beneath the bulb and fades while pulling */}
             <m.span
               aria-hidden="true"
-              style={{ opacity: cueOpacity, color: "var(--neo-text)" }}
+              style={{ opacity: cueOpacity, color: "var(--neo-text)", willChange: "transform, opacity" }}
               animate={{ y: [0, 2.5, 0] }}
               transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
               className="-mt-1 block pointer-events-none"
