@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Arjun S Portfolio Content",
+  "description": "Single source of truth for portfolio sections and /resume page. Edit content.json or run `npm run manage`.",
+  "type": "object",
+  "required": [
+    "profile",
+    "heroTags",
+    "aboutParagraphs",
+    "aboutBadges",
+    "internships",
+    "featuredProject",
+    "projects",
+    "skillGroups",
+    "marqueeTools",
+    "education",
+    "certifications",
+    "achievements"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "profile": {
+      "type": "object",
+      "description": "Personal info, social URLs, Hero copy, and resume .docx path.",
+      "required": ["name", "headline", "title", "email", "githubUrl", "resumeDocxPath"],
+      "properties": {
+        "name": { "type": "string" },
+        "headline": { "type": "string" },
+        "title": { "type": "string" },
+        "location": { "type": "string" },
+        "phone": { "type": "string" },
+        "phoneHref": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "gmailComposeUrl": { "type": "string" },
+        "githubUsername": { "type": "string" },
+        "githubUrl": { "type": "string" },
+        "linkedinUrl": { "type": "string" },
+        "leetcodeUrl": { "type": "string" },
+        "resumeDocxPath": { "type": "string", "description": "Public URL path to resume .docx inside public/." },
+        "resumeDownloadFilename": { "type": "string" },
+        "heroSubtitle": { "type": "string" },
+        "heroBioPrefix": { "type": "string" },
+        "heroBioHighlight": { "type": "string" },
+        "heroBioSuffix": { "type": "string" },
+        "resumeSummary": { "type": "string" },
+        "shippedCountLabel": { "type": "string" }
+      }
+    },
+    "heroTags": {
+      "type": "array",
+      "description": "Interactive floating # tags shown in Hero.",
+      "items": {
+        "type": "object",
+        "required": ["text", "top", "left", "tilt", "stackOffset", "delay"],
+        "properties": {
+          "text": { "type": "string" },
+          "top": { "type": "number" },
+          "left": { "type": "number" },
+          "tilt": { "type": "number" },
+          "stackOffset": { "type": "number" },
+          "delay": { "type": "number" }
+        }
+      }
+    },
+    "aboutParagraphs": {
+      "type": "array",
+      "description": "Paragraphs rendered in the About section.",
+      "items": { "type": "string" }
+    },
+    "aboutBadges": {
+      "type": "array",
+      "description": "Floating highlight pills below the About bio.",
+      "items": {
+        "type": "object",
+        "required": ["text", "rotate"],
+        "properties": {
+          "text": { "type": "string" },
+          "rotate": { "type": "number" }
+        }
+      }
+    },
+    "internships": {
+      "type": "array",
+      "description": "Work experience & internship items (shown in Experience section & /resume).",
+      "items": {
+        "type": "object",
+        "required": ["role", "organization", "badge", "resumeMeta", "highlights"],
+        "properties": {
+          "role": { "type": "string" },
+          "organization": { "type": "string" },
+          "badge": { "type": "string" },
+          "resumeMeta": { "type": "string" },
+          "highlights": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "featuredProject": {
+      "type": "object",
+      "description": "Top flagship project card & resume lead project.",
+      "required": ["title", "year", "tags", "stackLine", "description", "url", "colSpan", "rowSpan", "resumeBullets"],
+      "properties": {
+        "title": { "type": "string" },
+        "year": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "stackLine": { "type": "string" },
+        "description": { "type": "string" },
+        "url": { "type": "string" },
+        "liveUrl": { "type": "string" },
+        "impact": { "type": "string" },
+        "colSpan": { "type": "integer" },
+        "rowSpan": { "type": "integer" },
+        "resumeBullets": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "description": "Projects shown in the Projects grid & /resume.",
+      "items": {
+        "type": "object",
+        "required": ["title", "year", "tags", "stackLine", "description", "url", "colSpan", "rowSpan", "resumeBullets"],
+        "properties": {
+          "title": { "type": "string" },
+          "year": { "type": "string" },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "stackLine": { "type": "string" },
+          "description": { "type": "string" },
+          "url": { "type": "string" },
+          "liveUrl": { "type": "string" },
+          "impact": { "type": "string" },
+          "colSpan": { "type": "integer", "minimum": 1, "maximum": 6 },
+          "rowSpan": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "isLarge": { "type": "boolean" },
+          "problemSolution": {
+            "type": "object",
+            "required": ["problem", "solution"],
+            "properties": {
+              "problem": { "type": "string" },
+              "solution": { "type": "string" }
+            }
+          },
+          "resumeBullets": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "skillGroups": {
+      "type": "array",
+      "description": "Grouped skills shown in Skills marquee & /resume.",
+      "items": {
+        "type": "object",
+        "required": ["label", "items"],
+        "properties": {
+          "label": { "type": "string" },
+          "items": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "marqueeTools": {
+      "type": "array",
+      "description": "Featured icon tiles below the skill marquee (fallback to abbr on image error).",
+      "items": {
+        "type": "object",
+        "required": ["name", "abbr", "img"],
+        "properties": {
+          "name": { "type": "string" },
+          "abbr": { "type": "string" },
+          "img": { "type": "string" }
+        }
+      }
+    },
+    "education": {
+      "type": "array",
+      "description": "Academic credentials rendered in Education & /resume.",
+      "items": {
+        "type": "object",
+        "required": ["degree", "institution", "periodBadge", "statusBadge", "resumeMeta"],
+        "properties": {
+          "degree": { "type": "string" },
+          "institution": { "type": "string" },
+          "periodBadge": { "type": "string" },
+          "statusBadge": { "type": "string" },
+          "resumeMeta": { "type": "string" }
+        }
+      }
+    },
+    "certifications": {
+      "type": "array",
+      "description": "Certification strings shown in Education & /resume.",
+      "items": { "type": "string" }
+    },
+    "achievements": {
+      "type": "array",
+      "description": "Achievements and workshops shown in Education & /resume.",
+      "items": {
+        "type": "object",
+        "required": ["title", "detail"],
+        "properties": {
+          "title": { "type": "string" },
+          "detail": { "type": "string" },
+          "url": { "type": "string" },
+          "linkLabel": { "type": "string" }
+        }
+      }
+    }
+  }
+}

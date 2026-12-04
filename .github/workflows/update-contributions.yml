@@ -1,0 +1,46 @@
+name: Update Live GitHub Contributions
+
+on:
+  schedule:
+    # Sync live GitHub contributions every 6 hours
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/update-contributions.yml"
+      - "scripts/update-contributions.mjs"
+
+permissions:
+  contents: write
+
+jobs:
+  sync-contributions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Fetch live contributions for ARJUN-AIML
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ARJUN-AIML
+        run: node scripts/update-contributions.mjs
+
+      - name: Commit and push updated contributions
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet public/data/contributions.json; then
+            echo "No contribution changes detected."
+          else
+            git add public/data/contributions.json
+            git commit -m "chore: update live GitHub contributions [skip ci]"
+            git push
+          fi

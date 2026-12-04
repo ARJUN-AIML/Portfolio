@@ -1,0 +1,36 @@
+# Arjun S — AI Engineer (arjun.dev)
+
+> Official portfolio of Arjun S, AI Engineer specializing in Retrieval-Augmented Generation (RAG), edge computer vision (YOLOv8, OpenVINO), and full-stack web platforms (React, FastAPI, Node.js, Spring Boot).
+
+## Canonical Site & Pages
+- Home: https://arjun.dev/
+- Projects: https://arjun.dev/projects
+- Experience & Education: https://arjun.dev/experience
+- Resume (Read-Only View & DOCX Download): https://arjun.dev/resume
+- Contact: https://arjun.dev/contact
+- Sitemap: https://arjun.dev/sitemap.xml
+
+## Contact & Profiles
+- Email: arjunselvaraj0107@gmail.com
+- Phone: +91 6382658949
+- Location: Tiruchirappalli, Tamil Nadu, India
+- GitHub: https://github.com/ARJUN-AIML
+- LinkedIn: https://www.linkedin.com/in/arjun-s-aiml/
+
+## Experience
+- Full Stack Development Internship — Shyvora Technologies (3 Months, Nov 2026): MERN watch e-commerce app, JWT auth, bcrypt, role-protected REST APIs, Admin/CMS portal.
+- Machine Learning Internship — Retech Solutions Pvt Ltd, Chennai (Remote, May 2026, Cert ID: RE25-26/0033-18645): RAG-based Intelligent Document Analyzer & Compliance Checker.
+- AI/ML Development Internship — Rackzon Tech, Tiruchirappalli (Jun 2026, Cert ID: RK2026INT006): ML workflows (preprocessing, training, validation) and developed a RAG-based Medical Chat-Bot using LangChain, Pinecone, Flask, and Hugging Face Embeddings.
+
+## Featured Projects
+- YOLO-Vision-X (2026): Real-time CPU-only edge object detection & tracking using FastAPI, YOLOv8n-seg, OpenVINO IR (51% latency reduction, 270ms -> 132ms, ~7.5 FPS), WebSocket telemetry. https://github.com/ARJUN-AIML/YOLO-Vision-X
+- AnswerFlow (2026): Zero-API, 100% offline semantic knowledge retrieval platform in React 19 + Vite 8 + Tailwind CSS with sub-14ms TF-IDF + cosine similarity, BM25 IDF, and Damerau-Levenshtein fuzzy correction.
+- Medical Chat-Bot with LangChain (2025): RAG-based clinical Q&A assistant using Python Flask, LangChain, Pinecone, and Hugging Face Embeddings. https://github.com/ARJUN-AIML/Medical-Chat-Bot-With-Langchain
+- SCE Student Portal (2025–2026): Campus management and semantic RAG document search with React, FastAPI, PostgreSQL, and Firebase Auth RBAC.
+- Research Conference Management System (2025): 190+ file Java 17 + Spring Boot + PostgreSQL + Docker academic peer-review platform. https://github.com/ARJUN-AIML/Research-Conference-Management-System-RCMS
+- Ascend (2025): MERN stack internship application tracker.
+
+## Education & Credentials
+- B.E. Computer Science & Engineering (AI & ML), Saranathan College of Engineering, Tiruchirappalli (2024–2028, Pursuing)
+- Senior Secondary (XII, CBSE), Amrita Vidyalayam, Tiruchirappalli (2024, 67% PCM + CS)
+- 250+ LeetCode problems solved; Smart India Hackathon 2025 core-team member; IBM, Oracle University, NPTEL, Infosys Springboard, MongoDB certifications; NIT Trichy Cyber Security & ISRO IIRS workshops.

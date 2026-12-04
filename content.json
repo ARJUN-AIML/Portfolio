@@ -1,0 +1,305 @@
+{
+  "$schema": "./content.schema.json",
+  "profile": {
+    "name": "Arjun S",
+    "headline": "Hi, I'm Arjun S",
+    "title": "AI Engineer",
+    "location": "Tiruchirappalli",
+    "phone": "+91 6382658949",
+    "phoneHref": "tel:+916382658949",
+    "email": "arjunselvaraj0107@gmail.com",
+    "gmailComposeUrl": "https://mail.google.com/mail/?view=cm&fs=1&to=arjunselvaraj0107@gmail.com",
+    "githubUsername": "ARJUN-AIML",
+    "githubUrl": "https://github.com/ARJUN-AIML",
+    "linkedinUrl": "https://www.linkedin.com/in/arjun-s-aiml/",
+    "leetcodeUrl": "https://leetcode.com/u/Arjun_AIML/",
+    "resumeDocxPath": "/Arjun-S-Resume.docx",
+    "resumeDownloadFilename": "Arjun-S-Resume.docx",
+    "heroSubtitle": "AI Engineer · RAG Systems · Edge Computer Vision · Full-Stack",
+    "heroBioPrefix": "Building products that work in the real world — from RAG assistants to",
+    "heroBioHighlight": "real-time",
+    "heroBioSuffix": "vision systems and live web platforms.",
+    "resumeSummary": "I'm an AI Engineer who builds products that work in the real world, from RAG-based assistants to real-time vision systems to live React and Node.js web platforms. Across three internships and six shipped projects, I have learned to own the full journey: understand the problem, design a clean solution, and deliver it on time. Curious, disciplined, and team-first, I want to build reliable software that makes a measurable difference.",
+    "shippedCountLabel": "6 shipped & counting."
+  },
+  "heroTags": [
+    { "text": "#AIEngineer", "top": 28, "left": 205, "tilt": 1.5, "stackOffset": -116, "delay": 0 },
+    { "text": "#RAG & GenAI", "top": 112, "left": 24, "tilt": -1.8, "stackOffset": -58, "delay": 0.08 },
+    { "text": "#OpenVINO", "top": 204, "left": 235, "tilt": 1.2, "stackOffset": 0, "delay": 0.16 },
+    { "text": "#FullStack", "top": 296, "left": 38, "tilt": -1.5, "stackOffset": 58, "delay": 0.24 },
+    { "text": "#250+LeetCode", "top": 380, "left": 190, "tilt": 1.4, "stackOffset": 116, "delay": 0.32 }
+  ],
+  "aboutParagraphs": [
+    "I'm Arjun S — an AI Engineer who builds products that work in the real world, from RAG-based assistants to real-time vision systems to live React and Node.js web platforms.",
+    "Currently pursuing B.E. in Computer Science & Engineering (AI & ML) at Saranathan College of Engineering, Tiruchirappalli (2024 – 2028).",
+    "Across three internships and six shipped projects, I have learned to own the full journey: understand the problem, design a clean solution, and deliver it on time. Curious, disciplined, and team-first, I want to build reliable software that makes a measurable difference."
+  ],
+  "aboutBadges": [
+    { "text": "⚡ Smart India Hackathon 2025 — Core Team", "rotate": -2 },
+    { "text": "🧠 250+ LeetCode Problems Solved", "rotate": 1 },
+    { "text": "🛰 ISRO IIRS & NIT Trichy Workshops", "rotate": -1.5 }
+  ],
+  "internships": [
+    {
+      "role": "Full Stack Development Internship",
+      "organization": "Shyvora Technologies",
+      "badge": "Shyvora Technologies · 3 Months · Nov 2026",
+      "resumeMeta": "3 Months · Nov 2026",
+      "highlights": [
+        "Owned the full development lifecycle of a MERN stack watch e-commerce application as an individual intern: requirements, responsive UI, REST API, database design, and a secure Admin/CMS portal.",
+        "Implemented JWT authentication, bcrypt password hashing, and role-protected RESTful APIs for products, categories, gallery, and orders; managed code with Git/GitHub."
+      ]
+    },
+    {
+      "role": "Machine Learning Internship",
+      "organization": "Retech Solutions Pvt Ltd, Chennai",
+      "badge": "Retech Solutions Pvt Ltd, Chennai · Remote · May 2026 · Cert ID: RE25-26/0033-18645",
+      "resumeMeta": "Remote · Cert ID: RE25-26/0033-18645 · May 2026",
+      "highlights": [
+        "Built a RAG-based Intelligent Document Analyzer & Compliance Checker, automating document review against compliance rules using LLM-driven semantic retrieval.",
+        "Designed an end-to-end pipeline to parse, chunk, embed, and semantically index documents for context-aware compliance checks within a fixed sprint."
+      ]
+    },
+    {
+      "role": "AI/ML Development Internship",
+      "organization": "Rackzon Tech, Tiruchirappalli",
+      "badge": "Rackzon Tech, Tiruchirappalli · Jun 2026 · Cert ID: RK2026INT006",
+      "resumeMeta": "Cert ID: RK2026INT006 · Jun 2026",
+      "highlights": [
+        "Completed an intensive AI/ML development internship, building and evaluating ML workflows (data preprocessing, training, validation) under mentorship.",
+        "Developed a RAG-based Medical Chat-Bot using LangChain, Pinecone, Python Flask, and Hugging Face Embeddings for context-aware clinical Q&A."
+      ]
+    }
+  ],
+  "featuredProject": {
+    "title": "YOLO-Vision-X — Real-Time Edge Object Detection & Tracking",
+    "year": "2026",
+    "tags": ["FastAPI", "YOLOv8n-seg", "OpenVINO", "Python", "Tailwind CSS", "WebSocket"],
+    "stackLine": "FastAPI · YOLOv8n-seg · OpenVINO · Python · Tailwind CSS · WebSocket",
+    "description": "Real-time edge detection, segmentation, and tracking for 80 COCO-class objects with persistent IDs, intrusion-zone alerts, a 20Hz telemetry dashboard, auto snapshot gallery, CSV export, and validate-before-commit camera switching.",
+    "url": "https://github.com/ARJUN-AIML/YOLO-Vision-X",
+    "impact": "↗ 2026 · 51% latency reduction (270ms → 132ms) · ~7.5 FPS CPU-only",
+    "colSpan": 6,
+    "rowSpan": 1,
+    "resumeBullets": [
+      "Achieved 51% inference latency reduction (270ms → 132ms) on CPU-only hardware via native OpenVINO IR pipeline (~7.5 FPS real-time detection, no GPU required).",
+      "Engineered tracking for 80 COCO-class objects with persistent IDs, intrusion-zone alerts, 20Hz telemetry dashboard, auto snapshot gallery, and CSV export.",
+      "Integrated validate-before-commit camera switching to prevent stream drops during hardware failure."
+    ]
+  },
+  "projects": [
+    {
+      "title": "AnswerFlow — Semantic Knowledge Retrieval Platform",
+      "year": "2026",
+      "tags": ["React 19", "Vite 8", "Tailwind CSS", "Framer Motion", "NLP", "JavaScript"],
+      "stackLine": "React 19 · Vite 8 · Tailwind CSS · Framer Motion · NLP · JavaScript",
+      "description": "A zero-API, 100% offline semantic knowledge retrieval engine running directly in the browser with sub-14ms query responses and live Vercel deployment.",
+      "url": "https://github.com/ARJUN-AIML",
+      "impact": "↗ 2026 · Sub-14ms queries · Zero API dependencies",
+      "colSpan": 4,
+      "rowSpan": 2,
+      "isLarge": true,
+      "problemSolution": {
+        "problem": "Semantic search usually forces backend vector servers, network round-trips, and paid embedding API dependencies even for local knowledge bases.",
+        "solution": "Engineered client-side vector search with TF-IDF + cosine similarity, precomputed magnitude vectors, BM25-style IDF weighting, Damerau-Levenshtein fuzzy correction, and calibrated confidence scoring."
+      },
+      "resumeBullets": [
+        "Delivered sub-14ms query responses with a custom TF-IDF + cosine similarity engine, zero API dependencies, 100% offline functionality, and live Vercel deployment.",
+        "Engineered client-side vector search with precomputed magnitude vectors, BM25-style IDF weighting, Damerau-Levenshtein fuzzy correction, and calibrated confidence scoring."
+      ]
+    },
+    {
+      "title": "Medical Chat-Bot with LangChain — Retrieval-Augmented Assistant",
+      "year": "2025",
+      "tags": ["Python Flask", "LangChain", "Pinecone", "Hugging Face", "LLM"],
+      "stackLine": "Python Flask · LangChain · Pinecone · Hugging Face Embeddings · LLM Integration · Jupyter Notebook",
+      "description": "A RAG-based medical Q&A assistant grounding LLM responses in verified clinical documents to reduce hallucination via chunking, embedding, and semantic retrieval.",
+      "url": "https://github.com/ARJUN-AIML/Medical-Chat-Bot-With-Langchain",
+      "liveUrl": "https://huggingface.co/spaces/itssarjunhere/Medical_Chat_Bot",
+      "impact": "↗ 2025 · Pinecone VectorDB · Clinical RAG pipeline",
+      "colSpan": 2,
+      "rowSpan": 1,
+      "resumeBullets": [
+        "Built a RAG-based medical Q&A assistant grounding LLM responses in verified clinical documents to reduce hallucination.",
+        "Engineered chunking, embedding, and semantic-retrieval pipeline over medical knowledge bases for context-aware answers."
+      ]
+    },
+    {
+      "title": "SCE Student Portal — Campus Management & Document Search",
+      "year": "2025 – 2026",
+      "tags": ["React", "FastAPI", "PostgreSQL", "Firebase Auth", "RAG Search"],
+      "stackLine": "React · FastAPI · PostgreSQL · Firebase Auth · RAG Search · Railway",
+      "description": "Co-engineered a live campus portal unifying academic resources, timetables, notices, and semantic document search with Firebase RBAC for students, faculty, and admins.",
+      "url": "https://github.com/ARJUN-AIML",
+      "impact": "↗ 2025 – 2026 · Railway · Role-based RAG search",
+      "colSpan": 2,
+      "rowSpan": 1,
+      "resumeBullets": [
+        "Co-engineered a live campus portal unifying academic resources, timetables, notices, and document search into a unified role-based interface.",
+        "Implemented semantic document retrieval for instant search over academic resources alongside Firebase RBAC for students, faculty, and admins."
+      ]
+    },
+    {
+      "title": "Research Conference Management System — Academic Workflow Platform",
+      "year": "2025",
+      "tags": ["Java 17", "Spring Boot", "Bootstrap", "Thymeleaf", "PostgreSQL", "Docker"],
+      "stackLine": "Java 17 · Spring Boot · Bootstrap · Thymeleaf · PostgreSQL · Docker",
+      "description": "Engineered a 190+ file Spring Boot enterprise platform automating paper submission, double-blind peer review, and conference administration with normalized PostgreSQL schemas.",
+      "url": "https://github.com/ARJUN-AIML/Research-Conference-Management-System-RCMS",
+      "liveUrl": "https://rcms-c4je.onrender.com/",
+      "impact": "↗ 2025 · 190+ files · Double-blind peer review",
+      "colSpan": 3,
+      "rowSpan": 1,
+      "resumeBullets": [
+        "Engineered a 190+ file Spring Boot enterprise platform automating paper submission, double-blind peer review, and conference administration.",
+        "Modeled normalized relational schema in PostgreSQL with server-rendered Thymeleaf views and distinct role workflows across a structured SDLC."
+      ]
+    },
+    {
+      "title": "Ascend — Internship Application Tracker",
+      "year": "2025",
+      "tags": ["React", "JavaScript", "REST APIs", "MERN Stack"],
+      "stackLine": "React · JavaScript · REST APIs · MERN Stack",
+      "description": "Shipped a full-stack tracker centralizing internship applications, deadlines, interview stages, and metrics in a clean dashboard UI.",
+      "url": "https://github.com/ARJUN-AIML",
+      "liveUrl": "https://ascend-seven-lake.vercel.app/",
+      "impact": "↗ 2025 · MERN Stack · Application metrics dashboard",
+      "colSpan": 2,
+      "rowSpan": 1,
+      "resumeBullets": [
+        "Shipped a full-stack tracker centralizing internship applications, deadlines, interview stages, and metrics in a clean dashboard UI."
+      ]
+    }
+  ],
+  "skillGroups": [
+    {
+      "label": "Programming Languages",
+      "items": ["Python", "Java", "JavaScript", "SQL"]
+    },
+    {
+      "label": "AI & Machine Learning",
+      "items": [
+        "Generative AI (GenAI)",
+        "Agentic AI",
+        "Large Language Models (LLMs)",
+        "Prompt Engineering",
+        "Natural Language Processing (NLP)",
+        "Computer Vision",
+        "Machine Learning",
+        "Deep Learning",
+        "YOLOv8",
+        "OpenVINO"
+      ]
+    },
+    {
+      "label": "GenAI and Agentic AI",
+      "items": [
+        "LangChain",
+        "LangGraph",
+        "Retrieval-Augmented Generation (RAG)",
+        "Vector Databases",
+        "Embeddings",
+        "LLM Integration",
+        "AI Agents & Workflows"
+      ]
+    },
+    {
+      "label": "Full-Stack & Backend",
+      "items": [
+        "MERN and MEAN Stack",
+        "React",
+        "Angular",
+        "Node.js",
+        "Express.js",
+        "FastAPI",
+        "Flask",
+        "Spring Boot",
+        "Next.js",
+        "REST API Development",
+        "JWT Authentication",
+        "WebSockets",
+        "HTML5",
+        "CSS3",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "label": "Databases & Cloud",
+      "items": [
+        "MongoDB",
+        "Firebase",
+        "MySQL",
+        "PostgreSQL",
+        "SQLite",
+        "Oracle SQL",
+        "Docker",
+        "Git",
+        "GitLab",
+        "GitHub Actions"
+      ]
+    },
+    {
+      "label": "Deployment & DevOps",
+      "items": ["Vercel", "Firebase Hosting", "Netlify Functions", "Render", "Railway", "Kubernetes"]
+    },
+    {
+      "label": "Core CS & Engineering",
+      "items": ["Data Structures & Algorithms (250+ LeetCode solved)", "Object-Oriented Design"]
+    }
+  ],
+  "marqueeTools": [
+    { "name": "Python", "abbr": "PY", "img": "/icons/python.svg" },
+    { "name": "Java", "abbr": "JV", "img": "/icons/java.svg" },
+    { "name": "React", "abbr": "RE", "img": "/icons/react.svg" },
+    { "name": "FastAPI", "abbr": "FA", "img": "/icons/fastapi.svg" },
+    { "name": "Node.js", "abbr": "NJ", "img": "/icons/nodejs.svg" },
+    { "name": "Spring", "abbr": "SB", "img": "/icons/spring.svg" },
+    { "name": "PostgreSQL", "abbr": "PG", "img": "/icons/postgresql.svg" },
+    { "name": "Docker", "abbr": "DK", "img": "/icons/docker.svg" }
+  ],
+  "education": [
+    {
+      "degree": "B.E. — Computer Science & Engineering (AI & ML)",
+      "institution": "Saranathan College of Engineering, Tiruchirappalli",
+      "periodBadge": "2024 – 2028",
+      "statusBadge": "Pursuing",
+      "resumeMeta": "Pursuing · 2024 – 2028"
+    },
+    {
+      "degree": "Senior Secondary (XII) — Science (CBSE)",
+      "institution": "Amrita Vidyalayam, Tiruchirappalli",
+      "periodBadge": "2024",
+      "statusBadge": "Aggregate: 67% (PCM + CS)",
+      "resumeMeta": "Aggregate: 67% (PCM + CS) · 2024"
+    }
+  ],
+  "certifications": [
+    "AI Fundamentals — IBM, Jun 2026",
+    "Artificial Intelligence — Infosys Springboard, May 2026",
+    "GPU Architectures & Programming — NPTEL, May 2026",
+    "Generative AI Professional — Oracle University, Oct 2025",
+    "AI Foundations Associate — Oracle University, Oct 2025",
+    "Programming in Java — NPTEL, Nov 2025",
+    "MongoDB & AI Fundamentals — MongoDB, Oct 2025"
+  ],
+  "achievements": [
+    {
+      "title": "250+ LeetCode Problems Solved:",
+      "detail": "Algorithmic problem-solving in Java, Python, and SQL.",
+      "url": "https://leetcode.com/u/Arjun_AIML/",
+      "linkLabel": "Leetcode ↗"
+    },
+    {
+      "title": "Smart India Hackathon 2025:",
+      "detail": "Core-team member building a technology-driven, real-world solution for a national-level competition."
+    },
+    {
+      "title": "Cyber Security Workshop (NIT Trichy):",
+      "detail": "Hands-on sessions on enterprise cyber security, threat landscape analysis, and network defense."
+    },
+    {
+      "title": "ISRO Workshop:",
+      "detail": "AI/ML for Geodata Analytics, a 10-hour course by IIRS, Dehradun."
+    }
+  ]
+}

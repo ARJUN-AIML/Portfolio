@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arjun S — AI Engineer | arjun.dev</title>
+    <meta
+      name="description"
+      content="Portfolio of Arjun S, AI Engineer specializing in RAG assistants, OpenVINO edge computer vision, and full-stack React, FastAPI, and Spring Boot web platforms."
+    />
+    <meta name="author" content="Arjun S" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://arjun.dev/" />
+
+    <!-- Fonts preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!-- Open Graph / Social Share -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="arjun.dev" />
+    <meta property="og:title" content="Arjun S — AI Engineer | arjun.dev" />
+    <meta
+      property="og:description"
+      content="AI Engineer building RAG-based assistants, real-time edge vision systems, and live React & Node.js platforms."
+    />
+    <meta property="og:url" content="https://arjun.dev/" />
+    <meta property="og:image" content="https://arjun.dev/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Arjun S — AI Engineer Neo-Brutalist Portfolio Card" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Arjun S — AI Engineer | arjun.dev" />
+    <meta
+      name="twitter:description"
+      content="AI Engineer building RAG assistants, OpenVINO edge computer vision, and full-stack web platforms."
+    />
+    <meta name="twitter:image" content="https://arjun.dev/og-image.png" />
+    <meta name="twitter:image:alt" content="Arjun S — AI Engineer Portfolio" />
+
+    <!-- Structured Data: Person, WebSite, ProfessionalService (LocalBusiness), BreadcrumbList -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://arjun.dev/#website",
+            "name": "arjun.dev — Arjun S Portfolio",
+            "url": "https://arjun.dev/"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://arjun.dev/#person",
+            "name": "Arjun S",
+            "jobTitle": "AI Engineer",
+            "url": "https://arjun.dev/",
+            "image": "https://arjun.dev/og-image.png",
+            "email": "mailto:arjunselvaraj0107@gmail.com",
+            "telephone": "+91-6382658949",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Tiruchirappalli",
+              "addressRegion": "Tamil Nadu",
+              "addressCountry": "IN"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Saranathan College of Engineering, Tiruchirappalli"
+            },
+            "sameAs": [
+              "https://github.com/ARJUN-AIML",
+              "https://www.linkedin.com/in/arjun-s-aiml/"
+            ]
+          },
+          {
+            "@type": "LocalBusiness",
+            "@id": "https://arjun.dev/#business",
+            "name": "Arjun S — AI Engineering & Full-Stack Development",
+            "description": "AI Engineering, RAG systems, edge computer vision optimization, and full-stack React/FastAPI/Node.js web application development.",
+            "url": "https://arjun.dev/",
+            "image": "https://arjun.dev/og-image.png",
+            "telephone": "+91-6382658949",
+            "email": "arjunselvaraj0107@gmail.com",
+            "priceRange": "$$",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Tiruchirappalli",
+              "addressRegion": "Tamil Nadu",
+              "addressCountry": "IN"
+            },
+            "areaServed": "Worldwide"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://arjun.dev/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://arjun.dev/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Prevent flash of incorrect theme -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("neo-folio-theme");
+          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+          if (theme === "dark") document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

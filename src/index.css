@@ -1,0 +1,119 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Space+Grotesk:wght@700&family=Syne:wght@800&family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap");
+@import "tailwindcss";
+
+:root {
+  --font-size: 16px;
+  --neo-bg: #f5f0e8;
+  --neo-surface: #ffffff;
+  --neo-card: #f5f0e8;
+  --neo-yellow: #f0e040;
+  --neo-accent: #00b4d8;
+  --neo-cyan: #00b4d8;
+  --neo-red: #ff4d4d;
+  --neo-text: #1a1a1a;
+  --neo-white: #ffffff;
+  --neo-border: #1a1a1a;
+  --neo-shadow: #1a1a1a;
+  --neo-tag-bg: #ffffff;
+  --neo-divider: rgba(26, 26, 26, 0.14);
+  --neo-contact-bg: #1a1a1a;
+  --neo-contact-text: #f5f0e8;
+  --contrib-0: #ebedf0;
+  --contrib-1: #b6d4f7;
+  --contrib-2: #6baed6;
+  --contrib-3: #2171b5;
+  --contrib-4: #084594;
+  --background: #f5f0e8;
+  --foreground: #1a1a1a;
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+  --border: #1a1a1a;
+  --radius: 0;
+  --font-display: "Bricolage Grotesque", "Space Grotesk", "Syne", "Bebas Neue", sans-serif;
+  --font-mono: "DM Mono", "IBM Plex Mono", "Courier New", monospace;
+}
+
+:root.dark {
+  --neo-bg: #121212;
+  --neo-surface: #1b1b1b;
+  --neo-card: #181818;
+  --neo-accent: #ff6b2b;
+  --neo-text: #f5f0e8;
+  --neo-border: #f5f0e8;
+  --neo-shadow: #ff6b2b;
+  --neo-tag-bg: #242424;
+  --neo-divider: rgba(245, 240, 232, 0.16);
+  --neo-contact-bg: #0c0c0c;
+  --neo-contact-text: #f5f0e8;
+  --contrib-0: #262626;
+  --contrib-1: #7a2e10;
+  --contrib-2: #ba4816;
+  --contrib-3: #ff6b2b;
+  --contrib-4: #ff9352;
+  --background: #121212;
+  --foreground: #f5f0e8;
+  --card: #1b1b1b;
+  --card-foreground: #f5f0e8;
+  --border: #f5f0e8;
+}
+
+html,
+body {
+  background-color: var(--neo-bg);
+  color: var(--neo-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+img,
+svg {
+  shape-rendering: geometricPrecision;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+  a,
+  button,
+  [role="button"] {
+    cursor: pointer !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #1a1a1a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .resume-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+}

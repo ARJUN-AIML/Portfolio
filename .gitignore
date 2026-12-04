@@ -1,0 +1,32 @@
+# Dependencies & build output
+node_modules/
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Deployment & local caches
+.vercel/
+.bla/
+bla-report*
+
+# Environment files & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editor, OS & Office temporary/lock files
+.vscode/
+.idea/
+*.swp
+*.swo
+~$*.docx
+~$*.xlsx
+*.tmp
+*.bak
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

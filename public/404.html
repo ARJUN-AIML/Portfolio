@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — Page Not Found | Arjun S</title>
+    <meta
+      name="description"
+      content="The requested page could not be found on Arjun S's AI Engineer portfolio (arjun.dev)."
+    />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://arjun.dev/404" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        min-height: 100vh;
+        background: #F5F0E8;
+        color: #1A1A1A;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        display: flex;
+        flex-direction: column;
+      }
+      header {
+        border-bottom: 3px solid #1A1A1A;
+        padding: 16px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      header a {
+        color: #1A1A1A;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 20px;
+      }
+      main {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 16px;
+      }
+      .card {
+        max-width: 640px;
+        width: 100%;
+        background: #FFFFFF;
+        border: 3px solid #1A1A1A;
+        box-shadow: 8px 8px 0 #1A1A1A;
+        padding: 32px;
+      }
+      .crumb {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 16px;
+        opacity: 0.7;
+      }
+      .crumb a { color: #1A1A1A; text-decoration: underline; }
+      .badge {
+        display: inline-block;
+        background: #F0E040;
+        border: 2px solid #1A1A1A;
+        padding: 4px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+      h1 {
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        font-weight: 900;
+        line-height: 1.05;
+        margin-bottom: 16px;
+      }
+      p {
+        font-size: 15px;
+        line-height: 1.6;
+        margin-bottom: 24px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 12px 24px;
+        border: 3px solid #1A1A1A;
+        box-shadow: 4px 4px 0 #1A1A1A;
+        font-weight: 700;
+        font-size: 13px;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: #1A1A1A;
+        background: #00B4D8;
+      }
+      .btn.secondary { background: #F5F0E8; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="/">arjun.dev</a>
+      <a href="/projects" style="font-size: 13px; text-transform: uppercase;">Projects →</a>
+    </header>
+    <main>
+      <div class="card">
+        <nav aria-label="Breadcrumb" class="crumb">
+          <a href="/">Home</a> / <span>404</span>
+        </nav>
+        <div class="badge">ERROR 404</div>
+        <h1>Page Not Found</h1>
+        <p>
+          The page you requested does not exist on arjun.dev. Return to the portfolio home page
+          or jump straight to Arjun S's AI engineering projects and experience.
+        </p>
+        <div class="actions">
+          <a class="btn" href="/">Back to Home →</a>
+          <a class="btn secondary" href="/projects">View Projects</a>
+          <a class="btn secondary" href="/contact">Contact</a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
