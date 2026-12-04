@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { m } from "motion/react";
+import { useRef, useState } from "react";
+import { m, useInView } from "motion/react";
 import { HERO_TAGS, PROFILE } from "../data/portfolio";
 
 const tags = HERO_TAGS;
@@ -14,6 +14,8 @@ function scrollToSection(id: string) {
 
 export function Hero({ onNavigate }: { onNavigate: (path: string) => void }) {
   const [chipsHovered, setChipsHovered] = useState(false);
+  const chipsContainerRef = useRef<HTMLDivElement>(null);
+  const chipsInView = useInView(chipsContainerRef, { amount: 0.05 });
 
   return (
     <section className="min-h-[82vh] pt-28 sm:pt-32 pb-12 sm:pb-[60px] px-4 sm:px-6 lg:px-8 relative">
@@ -275,7 +277,7 @@ export function Hero({ onNavigate }: { onNavigate: (path: string) => void }) {
           </div>
 
           {/* Desktop: GPU-only transform animation (fixed width = zero layout jump) */}
-          <div className="hidden lg:block lg:col-span-2 relative">
+          <div ref={chipsContainerRef} className="hidden lg:block lg:col-span-2 relative">
             <div
               onMouseEnter={() => setChipsHovered(true)}
               onMouseLeave={() => setChipsHovered(false)}
@@ -344,12 +346,12 @@ export function Hero({ onNavigate }: { onNavigate: (path: string) => void }) {
                       willChange: "transform",
                     }}
                     animate={
-                      chipsHovered
+                      chipsHovered || !chipsInView
                         ? { y: 0 }
                         : { y: [-5, 5, -5] }
                     }
                     transition={
-                      chipsHovered
+                      chipsHovered || !chipsInView
                         ? { type: "spring", stiffness: 260, damping: 24 }
                         : {
                             duration: 4.2 + idx * 0.35,

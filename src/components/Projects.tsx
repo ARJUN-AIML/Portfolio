@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { m } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { m, useInView } from "motion/react";
 import { ExternalLink } from "lucide-react";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { FEATURED_PROJECT, PROFILE, PROJECTS, type ProjectEntry } from "../data/portfolio";
@@ -16,17 +16,21 @@ function AnswerFlowTicker() {
     "BM25 + Fuzzy Correction",
     "100% Offline · Zero APIs",
   ];
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, { amount: 0.1 });
   const [activeIdx, setActiveIdx] = useState(0);
 
   useEffect(() => {
+    if (!isInView) return;
     const timer = setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % items.length);
     }, 2000);
     return () => clearInterval(timer);
-  }, [items.length]);
+  }, [isInView, items.length]);
 
   return (
     <div
+      ref={containerRef}
       style={{
         background: "var(--neo-accent)",
         padding: "12px 16px",

@@ -183,9 +183,6 @@ export function LightPullThemeSwitcher({
               touchAction: "none",
               transformOrigin: "50% 0%",
               willChange: "transform",
-              filter: isLightOn
-                ? "drop-shadow(0 6px 14px rgba(255, 196, 46, 0.72))"
-                : "drop-shadow(0 8px 12px rgba(0, 0, 0, 0.65))",
             }}
             drag
             dragConstraints={{ top: -2, bottom: 30, left: -20, right: 20 }}
@@ -209,18 +206,26 @@ export function LightPullThemeSwitcher({
             }
             className="pointer-events-auto relative w-12 sm:w-14 cursor-grab active:cursor-grabbing flex flex-col items-center bg-transparent border-0 p-0"
           >
-            {/* Ambient warm room glow anchored directly behind the bulb glass */}
-            {isLightOn && (
+            {/* Pre-softened radial ambient glow (zero runtime blur filter pass) */}
+            {isLightOn ? (
               <m.div
                 aria-hidden="true"
-                animate={{ opacity: [0.85, 1, 0.85], scale: [0.97, 1.04, 0.97] }}
+                animate={{ opacity: [0.82, 1, 0.82], scale: [0.97, 1.04, 0.97] }}
                 transition={{ repeat: Infinity, duration: 3.6, ease: "easeInOut" }}
-                className="absolute top-[22%] left-1/2 -translate-x-1/2 w-20 h-20 rounded-full pointer-events-none"
+                className="absolute top-[16%] left-1/2 -translate-x-1/2 w-24 h-24 rounded-full pointer-events-none"
                 style={{
                   willChange: "transform, opacity",
                   background:
-                    "radial-gradient(circle, rgba(255,220,90,0.55) 0%, rgba(255,190,40,0.2) 45%, rgba(255,190,40,0) 75%)",
-                  filter: "blur(6px)",
+                    "radial-gradient(circle, rgba(255,220,90,0.52) 0%, rgba(255,190,40,0.22) 38%, rgba(255,190,40,0.06) 60%, rgba(255,190,40,0) 76%)",
+                }}
+              />
+            ) : (
+              <div
+                aria-hidden="true"
+                className="absolute top-[18%] left-1/2 -translate-x-1/2 w-20 h-20 rounded-full pointer-events-none"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.12) 48%, rgba(0,0,0,0) 74%)",
                 }}
               />
             )}

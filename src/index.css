@@ -73,6 +73,10 @@ svg {
   shape-rendering: geometricPrecision;
 }
 
+section {
+  contain: layout style;
+}
+
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;

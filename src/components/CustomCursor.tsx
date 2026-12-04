@@ -1,19 +1,20 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { m, useMotionValue, useSpring } from "motion/react";
 
 export function CustomCursor() {
-  const [circleSize, setCircleSize] = useState(0);
+  const [circleActive, setCircleActive] = useState(false);
   const [isInteractive, setIsInteractive] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const visibleRef = useRef(false);
 
   const cursorX = useMotionValue(-1000);
   const cursorY = useMotionValue(-1000);
 
-  const circleX = useSpring(cursorX, { stiffness: 150, damping: 20 });
-  const circleY = useSpring(cursorY, { stiffness: 150, damping: 20 });
+  const circleX = useSpring(cursorX, { stiffness: 180, damping: 22 });
+  const circleY = useSpring(cursorY, { stiffness: 180, damping: 22 });
 
-  const squareX = useSpring(cursorX, { stiffness: 30, damping: 8 });
-  const squareY = useSpring(cursorY, { stiffness: 30, damping: 8 });
+  const squareX = useSpring(cursorX, { stiffness: 45, damping: 10 });
+  const squareY = useSpring(cursorY, { stiffness: 45, damping: 10 });
 
   useEffect(() => {
     if (!window.matchMedia("(pointer: fine)").matches) return;
@@ -21,7 +22,10 @@ export function CustomCursor() {
     const handleMouseMove = (e: MouseEvent) => {
       cursorX.set(e.clientX);
       cursorY.set(e.clientY);
-      if (!isVisible) setIsVisible(true);
+      if (!visibleRef.current) {
+        visibleRef.current = true;
+        setIsVisible(true);
+      }
     };
 
     const handleMouseOver = (e: MouseEvent) => {
@@ -29,26 +33,26 @@ export function CustomCursor() {
       if (!target) return;
 
       if (target.closest("button, a, .nav-link")) {
-        setCircleSize(0);
+        setCircleActive(false);
         setIsInteractive(true);
         return;
       }
 
       setIsInteractive(false);
-
-      if (target.closest(".project-card")) {
-        setCircleSize(72);
-        return;
-      }
-
-      setCircleSize(0);
+      setCircleActive(Boolean(target.closest(".project-card")));
     };
 
-    const handleMouseLeave = () => setIsVisible(false);
-    const handleMouseEnter = () => setIsVisible(true);
+    const handleMouseLeave = () => {
+      visibleRef.current = false;
+      setIsVisible(false);
+    };
+    const handleMouseEnter = () => {
+      visibleRef.current = true;
+      setIsVisible(true);
+    };
 
-    window.addEventListener("mousemove", handleMouseMove);
-    document.addEventListener("mouseover", handleMouseOver);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    document.addEventListener("mouseover", handleMouseOver, { passive: true });
     document.documentElement.addEventListener("mouseleave", handleMouseLeave);
     document.documentElement.addEventListener("mouseenter", handleMouseEnter);
 
@@ -58,10 +62,10 @@ export function CustomCursor() {
       document.documentElement.removeEventListener("mouseleave", handleMouseLeave);
       document.documentElement.removeEventListener("mouseenter", handleMouseEnter);
     };
-  }, [cursorX, cursorY, isVisible]);
+  }, [cursorX, cursorY]);
 
-  const showCircle = circleSize > 0;
-  const showSquare = isVisible && !showCircle && !isInteractive;
+  const showCircle = isVisible && circleActive;
+  const showSquare = isVisible && !circleActive && !isInteractive;
 
   return (
     <>
@@ -73,16 +77,17 @@ export function CustomCursor() {
           y: circleY,
           translateX: "-50%",
           translateY: "-50%",
+          width: 72,
+          height: 72,
           backgroundColor: "white",
           mixBlendMode: "difference",
           willChange: "transform, opacity",
         }}
         animate={{
-          width: showCircle ? `${circleSize}px` : "0px",
-          height: showCircle ? `${circleSize}px` : "0px",
-          opacity: isVisible && showCircle ? 1 : 0,
+          scale: showCircle ? 1 : 0,
+          opacity: showCircle ? 1 : 0,
         }}
-        transition={{ duration: 0.25, ease: "easeOut" }}
+        transition={{ duration: 0.2, ease: "easeOut" }}
       />
       <m.div
         aria-hidden="true"
@@ -101,10 +106,12 @@ export function CustomCursor() {
           opacity: showSquare ? 1 : 0,
           willChange: "transform, opacity",
         }}
-        animate={{ rotate: 360 }}
-        transition={{
-          rotate: { repeat: Infinity, duration: 2, ease: "linear" },
-        }}
+        animate={showSquare ? { rotate: 360 } : { rotate: 0 }}
+        transition={
+          showSquare
+            ? { rotate: { repeat: Infinity, duration: 2, ease: "linear" } }
+            : { duration: 0 }
+        }
       />
     </>
   );
