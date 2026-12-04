@@ -232,7 +232,7 @@ export function LightPullThemeSwitcher({
 
             <svg
               viewBox="0 0 64 88"
-              className="relative z-10 w-12 h-16 sm:w-14 sm:h-[74px] overflow-visible"
+              className="relative z-10 w-12 h-16 sm:w-14 sm:h-[74px] overflow-visible pointer-events-none"
               aria-hidden="true"
             >
               <defs>

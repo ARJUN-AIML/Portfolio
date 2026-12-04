@@ -96,9 +96,20 @@ section {
     cursor: none !important;
   }
   a,
+  a *,
   button,
-  [role="button"] {
+  button *,
+  [role="button"],
+  [role="button"] * {
     cursor: pointer !important;
+  }
+  button.cursor-grab,
+  button.cursor-grab * {
+    cursor: grab !important;
+  }
+  button.cursor-grab:active,
+  button.cursor-grab:active * {
+    cursor: grabbing !important;
   }
 }
 
